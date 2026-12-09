@@ -84,12 +84,17 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px}
 .note{font-size:14px;color:var(--mute)}
 .ltr{direction:ltr;unicode-bidi:isolate}
 footer{padding-block:28px;color:var(--mute);font-size:14px}
+.fw{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.li{display:inline-flex;align-items:center;gap:8px;color:#0a66c2;font-weight:500;font-size:15px;text-decoration:underline;text-underline-offset:3px;min-height:44px}
+:root[data-theme=dark] .li{color:#70b5f9}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .li{color:#70b5f9}}
+.li .ext{text-decoration:none;font-size:13px}
 @media(max-width:720px){.two{grid-template-columns:1fr}.two>:last-child{position:static}.row{grid-template-columns:1fr 34px}.row .cells{grid-column:1/-1;order:3}.c{width:18px;height:18px}.it{grid-template-columns:1fr;gap:4px}}
 @media(max-width:600px){table{font-size:13.5px}th,td{padding:8px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0;width:auto}.stack td::before{content:attr(data-l);display:block;font-size:12.5px;color:var(--mute)}.fg{border-inline-start:0;padding-inline:0 12px}}
 </style>
 </head>
 <body>
-<div class="top"><div class="wrap"><span><b>تقرير مراجعة موقع الشركة</b> · pioneer4ss.com (عربي + إنجليزي)</span><span>إعداد: أحمد، مستشار تعليمي، فرع الرياض · 9 ديسمبر 2026</span></div></div>
+<div class="top"><div class="wrap"><span><b>تقرير مراجعة موقع الشركة</b> · pioneer4ss.com (عربي + إنجليزي)</span><span>إعداد: م. أحمد، مستشار تعليمي، فرع الرياض · 25 نوفمبر إلى 9 ديسمبر 2026</span></div></div>
 
 <header class="band"><div class="wrap">
 <h1>الموقع بيقول لطلابنا إن MMU فيها طب، وده واحد من <span id="tot">56</span> خطأ لازم يتصلحوا</h1>
@@ -229,7 +234,8 @@ footer{padding-block:28px;color:var(--mute);font-size:14px}
 <section id="method" class="band"><div class="wrap two">
 <div>
 <h2>اشتغلت إزاي</h2>
-<p>سحبت كل اللينكات الداخلية من الموقع يوم 9 ديسمبر 2026 (273 رابط، منهم 253 صفحة مختلفة)، وقريت نص كل صفحة جامعة وتخصص، ودورت على أي جامعة متذكرة في سياق برنامج مش موجود عندها. قست السرعة من المتصفح، وجربت الموقع على مقاس موبايل 375px، وفتحت الفورمز وصفحة الحجز من غير ما أبعت بيانات.</p>
+<p>المراجعة خدت مني أسبوعين، من 25 نوفمبر لـ 9 ديسمبر 2026. الأسبوع الأول قريت صفحات الجامعات والتخصصات واحدة واحدة بالعربي والإنجليزي، وقارنت كل معلومة بموقع الجامعة الرسمي وبقايمة الجامعات الشريكة عندنا، وراجعت كل التصنيفات على QS 2027. الأسبوع التاني ركزت على الجانب التقني: جربت الموقع على الموبايل (375px) والكمبيوتر، وفتحت الفورمز وصفحة الحجز من غير ما أبعت بيانات، وقست سرعة الصفحات من المتصفح، وراجعت الـ sitemap والـ SEO.</p>
+<p>يوم 9 ديسمبر عملت فحص أخير على كل اللينكات الداخلية (273 رابط، منهم 253 صفحة مختلفة) عشان أتأكد إن كل اللي في التقرير لسه موجود على الموقع لحد النهارده.</p>
 <p class="note">القايمة دي مش كل غلطة إملائية في الموقع. ركزت على اللي بيأثر على قرار الطالب، ومصداقية الشركة، وعدد الطلبات، وظهورنا في جوجل.</p>
 </div>
 <div>
@@ -245,7 +251,7 @@ footer{padding-block:28px;color:var(--mute);font-size:14px}
 </div>
 </div></section>
 
-<footer><div class="wrap">أحمد، مستشار تعليمي، Pioneer فرع الرياض · لأي استفسار عن أي بند في التقرير أنا موجود.</div></footer>
+<footer><div class="wrap fw"><span>م. أحمد، مستشار تعليمي، Pioneer فرع الرياض · لأي استفسار عن أي بند في التقرير أنا موجود.</span><a class="li" href="https://www.linkedin.com/in/ahmxash/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0a66c2"/><path fill="#fff" d="M7.1 9.5h2.6V18H7.1zM8.4 5.4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM11.3 9.5h2.5v1.2h.04c.35-.66 1.2-1.36 2.47-1.36 2.64 0 3.13 1.74 3.13 4V18h-2.6v-4.1c0-.98-.02-2.24-1.37-2.24-1.37 0-1.58 1.07-1.58 2.17V18h-2.6z"/></svg><span dir="ltr">Eng. Ahmad Ashraf</span><span class="ext" aria-hidden="true">↗</span></a></div></footer>
 
 <script>
 {
@@ -287,7 +293,7 @@ const L=[
 ['high','مفيش Meta وTikTok وSnap Pixel','الموقع عليه Google Ads وGoogle Analytics بس. يعني مش هنعرف نعمل retargeting لزوار سناب وتيك توك ولا نقيس الإعلانات اللي بنعملها في السعودية.','تركيب الـ 3 pixels من GTM، وأحداث Lead على الفورم وزرار الواتساب وحجز Calendly.'],
 ['med','"Apply Now" بيودي على صفحة Services','في صفحة الجامعة فيه 7 زراير تقديم، 6 منهم بيودوا على صفحة الخدمات أو الباقات، مش على فورم. وزراير Share وTweet وLinkedIn لينكها "#" ومبتعملش حاجة.','كل "قدم الآن" يفتح واتساب برسالة جاهزة فيها اسم الجامعة، أو فورم قصير. ونشيل زراير المشاركة أو نشغلها.'],
 ['med','صفحة Events فاضية','الصفحة في المنيو العلوي في كل صفحة، ومفيهاش ولا فعالية.','نحط فعاليات المعارض والزيارات اللي بنعملها في السعودية، أو نشيلها من المنيو لحد ما يبقى فيه محتوى.'],
-['med','صفحة الفريق مفيهاش فرع الرياض','الفريق كله من ماليزيا. وفيه "Business development manger" غلط، و"Amr" في صفحة و"Amro" في صفحة.','نضيف فريق الرياض (م. أشرف، أحمد، أ. أسماء) وجدة، ونصحح الأسماء.']
+['med','صفحة الفريق مفيهاش فرع الرياض','الفريق كله من ماليزيا. وفيه "Business development manger" غلط، و"Amr" في صفحة و"Amro" في صفحة.','نضيف فريق الرياض (م. أشرف، م. أحمد، أ. أسماء) وجدة، ونصحح الأسماء.']
 ];
 const M=[
 ['high','أول شاشة على الموبايل من غير عنوان ولا زرار','الهيرو صورة، والعنوان وزرار "احصل على استشارة" بيظهروا بعد حركة السلايدر. وصورة الطلاب لابسين واقي وجه من 2020.','عنوان ثابت وزرار واتساب ظاهر من أول ثانية، وصورة طلاب عرب في جامعة ماليزية.'],

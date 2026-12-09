@@ -18,4 +18,4 @@
 - `index.html` التقرير كامل، يتفتح في أي متصفح
 - `shots/` صور الإثبات من الموقع
 
-إعداد: أحمد، مستشار تعليمي، Pioneer فرع الرياض
+إعداد: م. أحمد أشرف (Eng. Ahmad Ashraf)، مستشار تعليمي، Pioneer فرع الرياض · [LinkedIn](https://www.linkedin.com/in/ahmxash/)
