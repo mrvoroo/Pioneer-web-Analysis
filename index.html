@@ -46,6 +46,8 @@ h3{font-size:18px;margin:0 0 4px;font-weight:700;line-height:1.5}
 .fg:first-child{border-inline-start:0;padding-inline-start:0}
 .fg b{display:block;font-size:clamp(26px,3vw,36px);line-height:1.1;font-weight:700;white-space:nowrap}
 .fg span{font-size:14px;color:var(--mute)}
+.fg b.ltr{text-align:right}
+@media(max-width:600px){.figs{grid-template-columns:1fr;border-top:2px solid var(--ink)}.fg,.fg:first-child{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:center;gap:16px;padding:12px 0;border-inline-start:0;border-bottom:1px solid var(--line)}.fg b{font-size:26px;flex:none;text-align:left}.fg b.ltr{text-align:left}.fg span{font-size:15px;color:var(--ink);line-height:1.5}}
 nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px;scrollbar-width:none}
 nav.toc a{flex:none;text-decoration:none;color:var(--ink);font-size:14.5px;padding:8px 12px;border-radius:999px;min-height:40px;display:flex;align-items:center}
@@ -92,7 +94,7 @@ footer{padding-block:28px;color:var(--mute);font-size:14px}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .li{color:#70b5f9}}
 .li .ext{text-decoration:none;font-size:13px}
 @media(max-width:720px){.two{grid-template-columns:1fr}.two>:last-child{position:static}.row{grid-template-columns:1fr 34px}.row .cells{grid-column:1/-1;order:3}.c{width:18px;height:18px}.it{grid-template-columns:1fr;gap:4px}}
-@media(max-width:600px){table{font-size:13.5px}th,td{padding:8px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0;width:auto}.stack td::before{content:attr(data-l);display:block;font-size:12.5px;color:var(--mute)}.fg{border-inline-start:0;padding-inline:0 12px}}
+@media(max-width:600px){table{font-size:13.5px}th,td{padding:8px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0;width:auto}.stack td::before{content:attr(data-l);display:block;font-size:12.5px;color:var(--mute)}}
 </style>
 </head>
 <body>
