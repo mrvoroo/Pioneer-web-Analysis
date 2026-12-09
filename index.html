@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مراجعة موقع بايونير</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an internal audit file a consultant hands to management, calm and exact
+   IDEA an inspection dossier: every finding is a numbered case with its evidence, verdict and fix
+   PICTURE the tally board: every single issue drawn as one cell, grouped by area, coloured by severity
+   COLOUR white ground, Pioneer navy ink, Pioneer crimson for critical, amber for high, slate for medium
+   TYPE IBM Plex Sans Arabic 700 for titles, 400 for text, English terms inline
+   LAYOUT title and verdict across the top, tally board full width under it, figures row, then sections */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1020);--ink:light-dark(#151a3a,#e9ebf7);--mute:light-dark(#5b6082,#a5a9c8);--line:light-dark(#e3e5f0,#262b4a);--soft:light-dark(#f5f6fb,#151a33);--navy:light-dark(#1f2a6b,#8f9cf0);--crit:light-dark(#b0122c,#ff5a72);--high:light-dark(#c77700,#ffb547);--med:light-dark(#6b7394,#8d94b8);--ok:light-dark(#0c7a4a,#4fd49a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+a{color:var(--navy)}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(4vw,16px)}
+.band{padding-block:clamp(28px,4vw,56px)}
+.top{background:var(--navy);color:#fff;padding-block:14px}
+.top .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:14px}
+.top b{font-weight:500}
+h1{font-size:clamp(30px,4.4vw,50px);line-height:1.15;margin:0 0 14px;text-wrap:balance;font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(24px,2.8vw,32px);line-height:1.25;margin:0 0 8px;font-weight:700;text-wrap:balance}
+h3{font-size:18px;margin:0 0 4px;font-weight:700;line-height:1.5}
+.lead{font-size:18px;max-width:62ch;color:var(--ink);margin:0}
+.sub{color:var(--mute);max-width:70ch;margin:0 0 22px}
+.board{margin-top:30px;border-top:2px solid var(--ink);padding-top:18px}
+.row{display:grid;grid-template-columns:190px minmax(0,1fr) 42px;gap:14px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.row span.n{font-variant-numeric:tabular-nums;text-align:left;font-weight:700}
+.cells{display:flex;flex-wrap:wrap;gap:4px}
+.c{width:22px;height:22px;border-radius:3px}
+.c.crit{background:var(--crit)}.c.high{background:var(--high)}.c.med{background:var(--med);opacity:.55}
+.legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:12px;font-size:14px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-inline-end:6px;vertical-align:-1px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:0;margin-top:28px;border-top:1px solid var(--line)}
+.fg{padding:16px 0 4px;border-inline-start:1px solid var(--line);padding-inline:16px}
+.fg:first-child{border-inline-start:0;padding-inline-start:0}
+.fg b{display:block;font-size:clamp(26px,3vw,36px);line-height:1.1;font-weight:700;white-space:nowrap}
+.fg span{font-size:14px;color:var(--mute)}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px;scrollbar-width:none}
+nav.toc a{flex:none;text-decoration:none;color:var(--ink);font-size:14.5px;padding:8px 12px;border-radius:999px;min-height:40px;display:flex;align-items:center}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--soft);outline:none}
+section{border-bottom:1px solid var(--line)}
+.alt{background:var(--soft)}
+.top3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px;margin-top:20px}
+.top3 article{border-top:3px solid var(--crit);padding-top:12px}
+.top3 p{margin:4px 0 0;color:var(--ink)}
+.sev{display:inline-block;font-size:13px;font-weight:500;padding:1px 9px;border-radius:999px;white-space:nowrap;color:#fff}
+.sev.crit{background:var(--crit)}.sev.high{background:var(--high);color:#1d1300}.sev.med{background:var(--med)}
+.tw{overflow-x:auto;margin-top:16px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:start;font-weight:500;color:var(--mute);font-size:13.5px;padding:10px 10px;border-bottom:2px solid var(--ink)}
+td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.pg{width:18%}td.pg code{font-size:12.5px;color:var(--mute);display:block;overflow-wrap:anywhere;direction:ltr;text-align:right}
+td.w{color:var(--crit)}
+td.f{color:var(--ok)}
+.num{text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}
+.list{display:grid;gap:0;margin-top:14px}
+.it{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.it p{margin:2px 0}
+.it .fix{color:var(--ok)}
+.it .fix::before{content:"التصليح: ";font-weight:700}
+.ev{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px;margin-top:22px}
+figure{margin:0}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:6px}
+figure.ph img{max-width:300px;margin-inline:auto}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.two>:last-child{position:sticky;top:70px}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0;margin-top:18px;border-top:2px solid var(--ink)}
+.plan div{padding:16px 18px 6px 0;border-inline-start:1px solid var(--line);padding-inline-start:18px}
+.plan div:first-child{border-inline-start:0;padding-inline-start:0}
+.plan h3 b{color:var(--crit)}
+.plan ul{margin:6px 0 0;padding-inline-start:18px}
+.plan li{margin-bottom:6px}
+.note{font-size:14px;color:var(--mute)}
+.ltr{direction:ltr;unicode-bidi:isolate}
+footer{padding-block:28px;color:var(--mute);font-size:14px}
+@media(max-width:720px){.two{grid-template-columns:1fr}.two>:last-child{position:static}.row{grid-template-columns:1fr 34px}.row .cells{grid-column:1/-1;order:3}.c{width:18px;height:18px}.it{grid-template-columns:1fr;gap:4px}}
+@media(max-width:600px){table{font-size:13.5px}th,td{padding:8px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0;width:auto}.stack td::before{content:attr(data-l);display:block;font-size:12.5px;color:var(--mute)}.fg{border-inline-start:0;padding-inline:0 12px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><span><b>تقرير مراجعة موقع الشركة</b> · pioneer4ss.com (عربي + إنجليزي)</span><span>إعداد: أحمد، مستشار تعليمي، فرع الرياض · 9 ديسمبر 2026</span></div></div>
+
+<header class="band"><div class="wrap">
+<h1>الموقع بيقول لطلابنا إن MMU فيها طب، وده واحد من <span id="tot">56</span> خطأ لازم يتصلحوا</h1>
+<p class="lead">راجعت الموقع صفحة صفحة، النسخة العربية والإنجليزية، وقارنت كل معلومة عن الجامعات بمواقعها الرسمية وبتصنيف QS 2027 وبقايمة الجامعات الشريكة عندنا. فيه معلومات أكاديمية غلط ممكن توصّل طالب لقرار غلط، وفيه أرقام عن الشركة متضاربة، والموقع بطيء وبيخسر عملاء السعودية في خطوة التواصل.</p>
+<div class="board" aria-label="كل مشكلة مربع، ومتجمعة حسب المجال">
+<div id="rows"></div>
+<div class="legend"><span><i style="background:var(--crit)"></i>حرج: يتصلح خلال 48 ساعة</span><span><i style="background:var(--high)"></i>عالي: خلال أسبوعين</span><span><i style="background:var(--med);opacity:.55"></i>متوسط: خلال شهر</span></div>
+</div>
+<div class="figs">
+<div class="fg"><b class="ltr">273</b><span>رابط اتفحص فعليًا</span></div>
+<div class="fg"><b id="acad">22</b><span>خطأ في معلومات الجامعات والتخصصات</span></div>
+<div class="fg"><b class="ltr">~4 s</b><span>زمن رد السيرفر (TTFB) لأغلب الصفحات</span></div>
+<div class="fg"><b class="ltr">11.8 MB</b><span>حجم الصفحة الرئيسية، 231 طلب</span></div>
+<div class="fg"><b>27 من 61</b><span>جامعة شريكة ليها صفحة على الموقع</span></div>
+</div>
+</div></header>
+
+<nav class="toc" aria-label="أقسام التقرير"><div class="wrap">
+<a href="#first">أهم 6 حاجات</a><a href="#academic">أخطاء الجامعات</a><a href="#rankings">التصنيفات</a><a href="#claims">أرقام الشركة</a><a href="#leads">التواصل والعملاء</a><a href="#mobile">الموبايل والتجربة</a><a href="#speed">السرعة</a><a href="#seo">SEO</a><a href="#coverage">المحتوى الناقص</a><a href="#plan">خطة التصليح</a><a href="#method">المصادر</a>
+</div></nav>
+
+<section id="first" class="band"><div class="wrap">
+<h2>أهم 6 حاجات، لو اتصلحوا بس هيفرقوا من بكرة</h2>
+<p class="sub">دول اللي بيأثروا مباشرة على مصداقيتنا قدام ولي الأمر وعلى عدد الطلبات اللي بتوصلنا.</p>
+<div class="top3">
+<article><h3>شيل أي كلام عن طب في جامعات مفيهاش طب</h3><p>صفحة MMU بالإنجليزي فيها سعر "Bachelor of Medicine and Surgery" بـ 29,400 دولار. ونفس الغلطة في Nilai (مكتوب Faculty of Medicine، MBBS) وUNITEN (مكتوب Medicine and surgery). ولا واحدة فيهم عندها طب بشري.</p></article>
+<article><h3>رقم واحد لعدد الطلاب في كل مكان</h3><p>الصفحة الرئيسية بتقول "وجهنا 50,000 طالب"، والعداد تحتها 7,000، والمدونة بتقول 7,000 طالب و50,000 استشارة. الرقم الرسمي اللي بنقوله للعملاء: +5,000 طالب و+12 سنة خبرة.</p></article>
+<article><h3>رقم سعودي وواتساب سعودي</h3><p>فرعين في الرياض وجدة مكتوبين في صفحة About من غير ولا رقم ولا عنوان. كل الأرقام ماليزية ومكتوبة بأربع صيغ مختلفة. عميل السعودية محتاج رقم محلي يكلمه.</p></article>
+<article><h3>سرعة السيرفر</h3><p>أي صفحة مش في الكاش بتاخد من 3.5 لـ 4.5 ثانية قبل ما أول بايت يوصل. ده قبل الصور والسكربتات. على موبايل وشبكة عادية ده معناه إن الزائر بيقفل قبل ما يشوف حاجة.</p></article>
+<article><h3>حجز الاستشارة مش معمول للسعودية</h3><p>صفحة الحجز Calendly إنجليزي بالكامل، والأيام المتاحة من الاثنين للجمعة بس. يعني الأحد، وهو أول أيام الشغل عندنا، مقفول.</p></article>
+<article><h3>التصنيفات كلها قديمة</h3><p>الصفحات بتستخدم QS 2024 و2025، وفيه أرقام غلط صريحة زي إن UKM "رقم 28 في ماليزيا" وهي رقم 3. تصنيف QS 2027 نزل في يونيو 2026.</p></article>
+</div>
+</div></section>
+
+<section id="academic" class="band alt"><div class="wrap">
+<h2>أخطاء معلومات الجامعات والتخصصات، بالتصحيح</h2>
+<p class="sub">كل سطر هنا مكتوب بالنص على الموقع وقت المراجعة. التصحيح من موقع الجامعة الرسمي أو من بيانات QS. الأخطاء دي هي أخطر حاجة في التقرير لأن الطالب بيبني عليها قرار وفلوس.</p>
+<div class="tw"><table class="stack"><thead><tr><th>الصفحة</th><th>المكتوب على الموقع</th><th>الصح</th><th>الخطورة</th></tr></thead><tbody id="acadT"></tbody></table></div>
+<div class="ev">
+<figure><img src="shots/mmu-medicine.jpg" alt="صفحة MMU بالإنجليزي وفيها سعر بكالوريوس الطب والجراحة" loading="lazy"><figcaption>صفحة MMU (إنجليزي)، تبويب Tuition Fees: طب وعلوم طبية حيوية وفاونديشن بيولوجي، ومفيش أي حاجة منهم في MMU. التحديد بالأحمر من عندي.</figcaption></figure>
+<figure><img src="shots/mmu-ucsi-table.jpg" alt="جدول رسوم في صفحة MMU مكتوب فوقه UCSI" loading="lazy"><figcaption>نفس الصفحة: "Here is a table showing the tuition fees at UCSI University". الجدول منسوخ من صفحة UCSI، وأرقامه بتناقض السطر اللي فوقه مباشرة (20 لـ 30 ألف رنجت في السنة).</figcaption></figure>
+<figure><img src="shots/ukm-28th.jpg" alt="صفحة UKM مكتوب فيها إنها رقم 28 في ماليزيا" loading="lazy"><figcaption>صفحة UKM: "holds the 28th position among Malaysian universities". UKM هي التالتة في ماليزيا في QS 2027 (رقم 130 عالميًا).</figcaption></figure>
+<figure><img src="shots/law-computing.jpg" alt="صفحة القانون مكتوب فيها إن المنهج عن الكمبيوتر" loading="lazy"><figcaption>صفحة Law: "focuses on fundamental and advanced areas of computing". قالب صفحة IT اتنسخ ومحدش غيّر الكلام.</figcaption></figure>
+</div>
+</div></section>
+
+<section id="rankings" class="band"><div class="wrap two">
+<div>
+<h2>التصنيفات: الموقع واقف عند 2024 و2025</h2>
+<p class="sub">ده المكتوب في صفحة كل جامعة، قصاد ترتيبها في QS World University Rankings 2027. الجامعات الفرعية (Monash، Nottingham، Southampton، Newcastle) بتاخد ترتيب الجامعة الأم.</p>
+<div class="tw"><table><thead><tr><th>الجامعة</th><th>مكتوب على الموقع</th><th class="num">QS 2027</th></tr></thead><tbody id="rankT"></tbody></table></div>
+</div>
+<div>
+<h3>إزاي نكتبها صح من هنا ورايح</h3>
+<p>نكتب السنة جنب الرقم دايمًا (<span dir="ltr">QS 2027: 130</span>)، ونحط لينك المصدر، ونعمل مراجعة مرة في السنة بعد نزول QS في يونيو. الصيغة دي بتحمينا لو الرقم اتغير، وبتبين للعميل إن المعلومة متابعة.</p>
+<p>جامعتين مكتوب عنهم تصنيف مش موجود أصلًا: <b>Nilai</b> مكتوب إنها «من أفضل الجامعات الخاصة حسب QS 2025»، و<b>MAHSA</b> مكتوب إنها <span dir="ltr">1001–1200</span>. الاتنين مش في قايمة QS 2027 للجامعات الماليزية (32 جامعة). لو الجامعة مش متصنفة، نتكلم عن اعتمادها من MQA ونجوم SETARA بدل ما نخترع تصنيف.</p>
+<p>وفي صفحة الطب مكتوب Monash رقم 37، Newcastle رقم 129، UKM رقم 138، UCSI رقم 265. كلهم أرقام قديمة، والصح موجود في الجدول.</p>
+</div>
+</div></section>
+
+<section id="claims" class="band alt"><div class="wrap two">
+<div>
+<h2>أرقام الشركة نفسها متضاربة</h2>
+<div class="list" id="claimsL"></div>
+</div>
+<figure class="ph"><img src="shots/m-ar-50000.jpg" alt="الصفحة الرئيسية العربية على الموبايل وفيها رقم 50,000 طالب" loading="lazy"><figcaption>الرئيسية العربي على الموبايل: "نجحنا في توجيه 50,000 طالب". ولاحظ زرار الواتساب والـ reCAPTCHA وزرار الطلوع لفوق راكبين على النص تحت.</figcaption></figure>
+</div></section>
+
+<section id="leads" class="band"><div class="wrap two">
+<div>
+<h2>التواصل وتحويل الزائر لعميل</h2>
+<p class="sub">ده الجزء اللي بيأثر على عدد الـ leads مباشرة، وخصوصًا من السعودية.</p>
+<div class="list" id="leadsL"></div>
+</div>
+<figure><img src="shots/calendly.jpg" alt="صفحة حجز الاستشارة العربية فيها Calendly بالإنجليزي والأيام من الاثنين للجمعة" loading="lazy"><figcaption>صفحة "احجز موعد استشارة" العربي: الحجز بالإنجليزي، اسمه "30 Minute Meeting"، والسبت والأحد مقفولين.</figcaption></figure>
+</div></section>
+
+<section id="mobile" class="band alt"><div class="wrap two">
+<div>
+<h2>الموبايل وتجربة الاستخدام</h2>
+<p class="sub">أغلب زوارنا من سناب وتيك توك وإنستجرام، يعني موبايل. اختبرت على شاشة 375px.</p>
+<div class="list" id="mobileL"></div>
+</div>
+<div class="ev" style="margin-top:0">
+<figure class="ph"><img src="shots/m-ar-hero.jpg" alt="أول شاشة في الرئيسية العربي على الموبايل صورة طلاب لابسين واقي وجه من غير عنوان" loading="lazy"><figcaption>أول شاشة على الموبايل: صورة طلاب لابسين واقي وجه بتاع كورونا، ومفيش عنوان ولا زرار لحد ما السلايدر يتحرك.</figcaption></figure>
+<figure class="ph"><img src="shots/m-medicine.jpg" alt="صفحة الطب على الموبايل والأزرار العائمة فوق النص" loading="lazy"><figcaption>صفحة الطب: "Taylor Universty" مكتوبة غلط، UCSI "#265" قديم، والأزرار العائمة مغطية النص.</figcaption></figure>
+</div>
+</div></section>
+
+<section id="speed" class="band"><div class="wrap">
+<h2>السرعة والأداء</h2>
+<p class="sub">القياس من متصفح حقيقي على الصفحة الرئيسية العربية، ومن زمن الرد لـ 273 رابط.</p>
+<div id="speedBars" style="max-width:820px;margin-top:10px"></div>
+<div class="list" id="speedL"></div>
+</div></section>
+
+<section id="seo" class="band alt"><div class="wrap">
+<h2>SEO والمشاكل التقنية</h2>
+<p class="sub">الحاجات دي مش باينة للزائر، بس هي اللي بتحدد جوجل هيطلعنا ولا لأ لما حد يدور على "الدراسة في ماليزيا".</p>
+<div class="list" id="seoL"></div>
+<div class="ev"><figure><img src="shots/heriot-404.jpg" alt="صفحة 404 لجامعة هيريوت وات" loading="lazy"><figcaption>لينك Heriot-Watt في صفحة International Foundation (عربي وإنجليزي) بيودي على 404.</figcaption></figure></div>
+</div></section>
+
+<section id="coverage" class="band"><div class="wrap">
+<h2>المحتوى الناقص</h2>
+<div class="list" id="covL"></div>
+</div></section>
+
+<section id="plan" class="band alt"><div class="wrap">
+<h2>خطة التصليح على 3 مراحل</h2>
+<p class="sub">مرتبة حسب الأثر على العميل الأول، وبعدين على جوجل، وبعدين على الشكل.</p>
+<div class="plan">
+<div><h3><b>خلال 48 ساعة</b></h3><ul>
+<li>شيل الطب من MMU وNilai وUNITEN وINTI، وجدول UCSI من صفحة MMU.</li>
+<li>توحيد الرقم: +5,000 طالب و+12 سنة في الرئيسية العربي والإنجليزي والمدونة.</li>
+<li>إضافة رقم وواتساب سعودي في الهيدر والفوتر وصفحة التواصل، وعنوان فرعي الرياض وجدة.</li>
+<li>تصليح لينكات Heriot-Watt و/en/UKM أو تحويلها 301.</li>
+<li>تشغيل page cache صح على السيرفر (المشكلة مش في الاستضافة لما الصفحة بتكون في الكاش بتطلع في 0.1 ثانية).</li>
+</ul></div>
+<div><h3><b>خلال أسبوعين</b></h3><ul>
+<li>تحديث كل التصنيفات لـ QS 2027 مع السنة والمصدر.</li>
+<li>تصحيح أسماء الجامعات (Taylor's، KLUST، University of Cyberjaya، NUMed، Lincoln University College) عربي وإنجليزي.</li>
+<li>إعادة كتابة صفحة Law و19 صفحة تخصص فيهم كلام القالب.</li>
+<li>فورم تواصل فيه رقم الموبايل والدولة والتخصص، وCalendly عربي والأحد متاح.</li>
+<li>Meta Pixel وTikTok Pixel وSnap Pixel، وأحداث تحويل على زرار الواتساب والفورم.</li>
+<li>H1 للرئيسية، meta description لكل صفحة، hreflang، وتنضيف الـ sitemap.</li>
+</ul></div>
+<div><h3><b>خلال شهر</b></h3><ul>
+<li>ضغط صور السلايدر لـ WebP تحت 150KB، وشيل نسخة Font Awesome المكررة، ونقل صور القالب من سيرفر ThemePure لسيرفرنا.</li>
+<li>صفحات للجامعات الشريكة الناقصة، بالترتيب حسب طلب الطلاب السعوديين.</li>
+<li>تغيير صورة الهيرو وإظهار العنوان وزرار الاستشارة من أول ثانية على الموبايل.</li>
+<li>نظام مراجعة: كل صفحة جامعة عليها "آخر تحديث" ومسؤول، ومراجعة سنوية بعد QS.</li>
+</ul></div>
+</div>
+</div></section>
+
+<section id="method" class="band"><div class="wrap two">
+<div>
+<h2>اشتغلت إزاي</h2>
+<p>سحبت كل اللينكات الداخلية من الموقع يوم 9 ديسمبر 2026 (273 رابط، منهم 253 صفحة مختلفة)، وقريت نص كل صفحة جامعة وتخصص، ودورت على أي جامعة متذكرة في سياق برنامج مش موجود عندها. قست السرعة من المتصفح، وجربت الموقع على مقاس موبايل 375px، وفتحت الفورمز وصفحة الحجز من غير ما أبعت بيانات.</p>
+<p class="note">القايمة دي مش كل غلطة إملائية في الموقع. ركزت على اللي بيأثر على قرار الطالب، ومصداقية الشركة، وعدد الطلبات، وظهورنا في جوجل.</p>
+</div>
+<div>
+<h3>المصادر</h3>
+<ul>
+<li><a href="https://www.easyuni.my/advice/qs-world-university-rankings-2027-malaysia-3475/">QS World University Rankings 2027، الجامعات الماليزية</a></li>
+<li><a href="https://www.monash.edu/news/articles/monash-achieves-highest-ever-position-in-qs-world-university-rankings-2027">Monash، QS 2027</a></li>
+<li><a href="https://thetab.com/2026/06/19/ranked-all-24-russell-group-universities-in-qs-world-rankings-2027-southampton-fell-24-spots">Nottingham وSouthampton وNewcastle، QS 2027</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Multimedia_University">كليات MMU في سايبرجايا وملاكا</a> و<a href="https://www.mmu.edu.my">mmu.edu.my</a></li>
+<li><a href="https://unienrol.com/study-malaysia/nilai-university/courses/medicine-and-health-sciences">برامج Nilai الصحية (تمريض بس)</a></li>
+<li>قايمة الجامعات الشريكة (61 جامعة) وروابطها الرسمية من ملفات الشركة</li>
+</ul>
+</div>
+</div></section>
+
+<footer><div class="wrap">أحمد، مستشار تعليمي، Pioneer فرع الرياض · لأي استفسار عن أي بند في التقرير أنا موجود.</div></footer>
+
+<script>
+{
+const A=[
+['MMU (EN)','/en/universities/multimedia-university-mmu/','رسوم "Bachelor of Medicine and Surgery" بـ 29,400 دولار، وBSc Biomedical Sciences، وFoundation in Biological and Biomedical Sciences','MMU معندهاش أي كلية طب أو علوم صحية. كلياتها: FAIE وFCI وFCM وFCA وFAC وFOM في سايبرجايا، وFET وFIST وFOB وFOL في ملاكا','crit'],
+['Nilai (EN)','/en/universities/nilai/','"Faculty of Medicine: Bachelor of Medicine, Bachelor of Surgery (MBBS)"','Nilai مفيهاش MBBS. البرامج الصحية عندها تمريض (Diploma وBachelor)','crit'],
+['UNITEN (EN)','/en/universities/uniten-university/','"offers a wide range of programs in: Medicine and surgery…"','UNITEN جامعة هندسة وطاقة وحاسب وأعمال، مفيهاش طب','crit'],
+['INTI (EN)','/en/universities/inti-university/','"programs in Business, Engineering, IT, and Medicine"','INTI مفيهاش برنامج MBBS. تتشال كلمة Medicine وتتكتب البرامج الصحية الفعلية','high'],
+['MMU (EN)','/en/universities/multimedia-university-mmu/','كلية هندسة فيها Civil وIndustrial وEnvironmental، و"Faculty of Social Sciences and Design" فيها Psychology، وكلية قانون فيها International وCriminal وCommercial Law','MMU مفيهاش هندسة مدنية ولا بيئية ولا علم نفس. القانون برنامج واحد LLB (Hons) في ملاكا','high'],
+['MMU (EN)','/en/universities/multimedia-university-mmu/','جدول رسوم عنوانه "tuition fees at UCSI University"، والفقرة الأخيرة بتقول "studying at UCSI University"','الجدول والفقرة منسوخين من صفحة UCSI. يتشالوا ويتحط جدول رسوم MMU الرسمي','high'],
+['MMU (EN/AR)','الصفحتين','الهندسة 14,500 دولار في السنة (إنجليزي)، و5,300 دولار (عربي)، و20 لـ 30 ألف رنجت في نفس الصفحة الإنجليزي','رقم واحد من fee schedule الرسمي للدولي، بالرنجت وجنبه الدولار التقريبي، في الصفحتين','high'],
+['MMU (EN) / MSU (EN)','universities/multimedia-university-mmu · msu-university','MMU "first location in Kuala Lumpur"، وفي صفحة MSU "MMU located in Melaka"','الحرم الرئيسي في سايبرجايا (مش كوالالمبور)، والتاني في ملاكا','med'],
+['UKM (EN)','/en/universities/ukm-university/','"UKM holds the 28th position among Malaysian universities"','UKM التالتة في ماليزيا، ورقم 130 عالميًا في QS 2027','high'],
+['صفحة الطب (EN)','/en/graduate-program/medical-studies/medicine/','"All medical universities in Malaysia are accredited by the WHO"','منظمة الصحة العالمية مش جهة اعتماد. الصح: البرنامج معترف بيه من Malaysian Medical Council (MMC) والكلية مسجلة في World Directory of Medical Schools','high'],
+['Law (EN)','/en/graduate-program/law-degrees/law/','"focuses on … areas of computing"، "partnerships with tech companies"، القبول بـ "Foundation in Science, Mathematics, or ICT"، و"Recognized by the UK Bar"','صفحة اتعملت من قالب IT. شهادة القانون الماليزية مش معترف بيها تلقائيًا من UK Bar. والجامعات المذكورة 3 بس، والناقص UM وUKM وIIUM وMMU وكلهم عندهم LLB','high'],
+['هندسة البترول (AR)','/ar/البرامج/التخصصات-الهندسية/هندسة-البترول/','بند "جامعة تايلورز" بيتكلم عن "برنامج الهندسة الميكانيكية في تايلورز"','Taylor\'s مفيهاش هندسة بترول. البند يتشال ويتحط مكانه UTP أو جامعة عندها البرنامج فعلًا','high'],
+['Lincoln + MSU (EN)','lincoln-university · msu-university','نفس الفقرة بالحرف: "Faculty of Medicine … specializations: General Medicine, Surgery…"','MBBS برنامج واحد ومفيهوش تخصص جراحة في البكالوريوس. الفقرة منسوخة بين الصفحتين وتتكتب من جديد لكل جامعة','med'],
+['UKM + MAHSA (EN)','ukm-university · mahsa-university','نفس فقرة "PhD in Health Sciences … from 4,000 MYR per semester" بالحرف','فقرة منسوخة، والرسوم مش من أي جدول رسمي. تتشال من الاتنين لحد ما نجيب الرسوم الحقيقية','med'],
+['Sunway (صفحة مكررة)','/en/universities/sunway-university/','"QS 2024 edition, placing us at #539 globally"','الكلام منسوخ من موقع Sunway بصيغة "us". Sunway رقم 354 في QS 2027، والصفحة دي تتدمج مع /universities/sunway/','med'],
+['طب الأسنان (AR)','/ar/البرامج/الدراسات-الطبية/طب-الأسنان/','"جامعة كوالالمبور الوطنية (UKM)"','الاسم الصح: الجامعة الوطنية الماليزية (Universiti Kebangsaan Malaysia)','med'],
+['University of Cyberjaya (EN)','/en/universities/university-of-cyberjaya/','العنوان والمنيو: "Cyberjaya University College of Medical Sciences (CUCMS)"','اسمها الحالي University of Cyberjaya (UoC). CUCMS اسم قديم','med'],
+['IUKL (EN/AR)','/en/universities/iukl-university/','"Infrastructure University Kuala Lumpur (IUKL), also known as University Malaysia IUKL"','الجامعة بقى اسمها Kuala Lumpur University of Science and Technology (KLUST) وموقعها klust.edu.my، والدومين القديم مبقاش شغال','med'],
+['أسماء رسمية (EN)','عناوين صفحات الجامعات','"Taylor University Malaysia (TUM)"، "Lincoln University Malaysia (LUC)"، "Newcastle University Malaysia (NUM)"، "University Teknologi Malaysia Kuala Lumpur"، "University Kebangsaan"','Taylor\'s University، Lincoln University College، Newcastle University Medicine Malaysia (NUMed)، Universiti Teknologi Malaysia (الحرم الرئيسي في جوهور)، Universiti Kebangsaan Malaysia','med'],
+['أسماء عربية (AR)','المنيو العربي','"جامعة يوسياثاى (UCSI)"، "جامعة تناجا الوطنية (UNiTEN)"','جامعة UCSI، جامعة تيناغا الوطنية (UNITEN)','med'],
+['UoC (EN)','/en/universities/university-of-cyberjaya/','"CUCMS is not yet featured in the QS … top 500"','الجامعة في QS 2027 في فئة 951–1000. نكتب الرقم الحقيقي بدل الجملة دي','med'],
+['UTP (EN)','/en/universities/petronas-university-utp/','"Global rank: 251, up from 269 last year" (QS 2025)','UTP رقم 261 في QS 2027','med']
+];
+const R=[['Universiti Malaya (UM)','58 (2025)','56'],['USM','"ضمن 134" (2026)','128'],['UKM','138 (2025)، و"28 في ماليزيا"','130'],['UPM','"ضمن أفضل 150"','138'],['UTM','"ضمن أفضل 200" (2024)','158'],['UTP','251 (2025)','261'],["Taylor's",'251 (2025)','272'],['UCSI','"ضمن أفضل 300" (2024)، 265 في صفحة الطب','282'],['Sunway','539 (2024)','354'],['INTI','801–1000 (2025)','406'],['UNITEN','1001–1200 (2025)','518'],['APU','801–1000 (2024)','528'],['Lincoln','801–1000 (2024)','701–710'],['SEGi','1001–1200 (2024)','701–710'],['MMU','1001–1200 (2025)','771–780'],['University of Cyberjaya','"مش ضمن أفضل 500"','951–1000'],['MAHSA','1001–1200 (2025)','مش متصنفة'],['Nilai','"من الأفضل حسب QS 2025"','مش متصنفة'],['Monash','37 (2025)','31'],['Nottingham','108 (2025)','97'],['Southampton','تصنيف 2025','111'],['Newcastle (NUMed)','129 (2025)','149']];
+const C=[
+['crit','"وجهنا 50,000 طالب" في الرئيسية العربي والإنجليزي','العداد في نفس الصفحة 7,000، والمدونة 7,000 طالب و50,000 استشارة. ثلاث أرقام مختلفة في نفس الموقع بتضرب الثقة في الكل.','نوحد على الرقم الرسمي: +5,000 طالب و+12 سنة، ونستخدمه في الموقع والإعلانات والبروفايل.'],
+['high','العدادات بتطلع "0" في كود الصفحة','الأرقام بتتحسب بالـ JavaScript، فجوجل ومعاينة الواتساب وأي حد السكربت عنده اتأخر بيشوف "0 سنوات من الخبرة". والـ meta description للرئيسية الإنجليزي هو حرفيًا "Years of Experience".','الرقم الحقيقي يتكتب في الـ HTML والأنيميشن يبدأ منه، وdescription حقيقي للرئيسية.'],
+['high','"Your Acceptance and Educational Journey Abroad Are Guaranteed" في About','وعد بقبول مضمون. ده بيعرضنا لمشكلة مع أي طالب اترفض، وبيناقض طريقتنا في الكلام مع العملاء.','"We guide your application at every step" أو صيغة قريبة من غير ضمان.'],
+['med','"12 سنوات من الخبرة"، و© 2025 في الفوتر','العدد من 11 وطالع تمييزه مفرد. والفوتر لسه 2025.','"12 سنة" أو "+12 سنة خبرة"، والسنة في الفوتر تتحدث أوتوماتيك.']
+];
+const L=[
+['crit','مفيش رقم سعودي ولا عنوان للفروع','صفحة About فيها "Saudi Arabia | Riyadh" و"Jeddah" وتحت كل واحدة "Contact Us" من غير بيانات. والأرقام المكتوبة ماليزية بأربع صيغ: +60-186-655-802، +60-18-665-58-02، 0060-1111229822، +601111229822.','رقم وواتساب سعودي للرياض وجدة في الهيدر وصفحة التواصل، وصيغة واحدة لكل رقم، وعنوان الفروع على خرايط جوجل.'],
+['high','حجز الاستشارة مش مناسب للسعودية','Calendly بالإنجليزي في الصفحة العربي، اسم الموعد "30 Minute Meeting"، والمواعيد الاثنين للجمعة بس. ومكتوب "من الاثنين إلى الجمعة 9 ص حتى 5 م" من غير توقيت.','Calendly بالعربي باسم "استشارة مجانية مع مستشار بايونير"، والأحد للخميس متاح بتوقيت الرياض، وسؤال عن رقم الواتساب في الحجز.'],
+['high','فورم التواصل من غير رقم موبايل','الحقول: الاسم والإيميل والموضوع والرسالة، وتحتهم checkbox من فورم تعليقات ووردبريس "Save my name, email, and website in this browser for the next time I comment".','نضيف رقم الواتساب (إجباري) والدولة والمرحلة والتخصص المطلوب، ونشيل الـ checkbox.'],
+['high','مفيش Meta وTikTok وSnap Pixel','الموقع عليه Google Ads وGoogle Analytics بس. يعني مش هنعرف نعمل retargeting لزوار سناب وتيك توك ولا نقيس الإعلانات اللي بنعملها في السعودية.','تركيب الـ 3 pixels من GTM، وأحداث Lead على الفورم وزرار الواتساب وحجز Calendly.'],
+['med','"Apply Now" بيودي على صفحة Services','في صفحة الجامعة فيه 7 زراير تقديم، 6 منهم بيودوا على صفحة الخدمات أو الباقات، مش على فورم. وزراير Share وTweet وLinkedIn لينكها "#" ومبتعملش حاجة.','كل "قدم الآن" يفتح واتساب برسالة جاهزة فيها اسم الجامعة، أو فورم قصير. ونشيل زراير المشاركة أو نشغلها.'],
+['med','صفحة Events فاضية','الصفحة في المنيو العلوي في كل صفحة، ومفيهاش ولا فعالية.','نحط فعاليات المعارض والزيارات اللي بنعملها في السعودية، أو نشيلها من المنيو لحد ما يبقى فيه محتوى.'],
+['med','صفحة الفريق مفيهاش فرع الرياض','الفريق كله من ماليزيا. وفيه "Business development manger" غلط، و"Amr" في صفحة و"Amro" في صفحة.','نضيف فريق الرياض (م. أشرف، أحمد، أ. أسماء) وجدة، ونصحح الأسماء.']
+];
+const M=[
+['high','أول شاشة على الموبايل من غير عنوان ولا زرار','الهيرو صورة، والعنوان وزرار "احصل على استشارة" بيظهروا بعد حركة السلايدر. وصورة الطلاب لابسين واقي وجه من 2020.','عنوان ثابت وزرار واتساب ظاهر من أول ثانية، وصورة طلاب عرب في جامعة ماليزية.'],
+['med','الأزرار العائمة راكبة على النص','الواتساب وزرار الطلوع لفوق وعلامة reCAPTCHA بيغطوا آخر سطرين في كل شاشة على الموبايل.','نخفي علامة reCAPTCHA (مسموح مع جملة النص)، ونرفع الأزرار فوق الـ safe area.'],
+['med','أنيميشن الظهور بيسيب مساحات فاضية','وأنت بتنزل، أجزاء من الصفحة بتفضل بيضا لحد ما الأنيميشن يشتغل. على موبايل بطيء ده بيبان إن الصفحة بايظة.','نلغي أنيميشن الظهور للنصوص ونسيبه للصور بس، أو نلغيه على الموبايل.'],
+['med','تبويبات صفحة الجامعة العربية بالإنجليزي','صفحة MMU العربي: "Overview About University University Ranking and Accreditations Faculties…".','ترجمة التبويبات: نبذة، التصنيف والاعتماد، الكليات، المرافق، الرسوم، الخلاصة.'],
+['med','البحث في الهيدر','الـ placeholder "search…" بالإنجليزي في العربي، وفيه فورم بحث تاني من القالب بيبعت على /courses وده 404.','نشيل فورم /courses ونعرّب البحث.'],
+['med','أخطاء في الرئيسية الإنجليزي','"What Students Says"، "Lates News"، "Explore the most appropriate promgram"، و"Commuinty"، وآراء الطلاب 2 بس ومتكررين في السلايدر.','تصحيح الكلام، وإضافة آراء طلاب سعوديين ومصريين بفيديو قصير.']
+];
+const S=[
+['crit','زمن رد السيرفر 3.5 لـ 4.5 ثانية','أغلب الـ 273 رابط اخدوا حوالي 4 ثواني قبل أول بايت، والصفحات اللي اتفتحت قبلها بشوية ردت في 0.1 ثانية. يعني الكاش موجود بس مش شغال لأغلب الزوار.','page cache مع preload لكل الصفحات (WP Rocket أو LiteSpeed Cache حسب السيرفر) وCloudflare APO بما إن الموقع أصلًا على Cloudflare.'],
+['high','الرئيسية 11.8 ميجا و231 طلب','97 ملف JavaScript و55 ملف CSS. صور السلايدر 7 صور JPG بحوالي 700 كيلو للواحدة (4.9 ميجا لوحدهم).','صور السلايدر WebP تحت 150 كيلو، lazy load لكل اللي تحت أول شاشة، ودمج وتأجيل السكربتات.'],
+['high','صور من سيرفر صاحب القالب','4 صور أيقونات الخدمات وشكل الآراء بيتحملوا من wp.themepure.net (الديمو بتاع القالب). أول ما الشركة تشيل الديمو، الأيقونات هتختفي.','رفع الصور على مكتبة الوسائط عندنا وتغيير الروابط.'],
+['med','Font Awesome متحمل مرتين','القالب (acadia) والبلجن (acadia-core) كل واحد بيحمل نسخته: 1.35 ميجا خطوط و436 font face.','نسخة واحدة، والأحسن SVG icons للأيقونات المستخدمة بس.'],
+['med','صور الفريق PNG تقيلة','صور زي ahmed-min.png بـ 516 كيلو، وباقي الفريق 160 لـ 240 كيلو.','WebP بمقاس العرض الفعلي (حوالي 400px).']
+];
+const E=[
+['high','مفيش H1 في الرئيسية العربي والإنجليزي','وصفحة UTM العربي من غير H1 والـ description حرف واحد، وصفحات المدونة كلها من غير H1.','H1 واحد واضح لكل صفحة، و"الدراسة في ماليزيا مع بايونير" للرئيسية.'],
+['high','"2025" في عناوين 243 صفحة','"…for Arab Students 2025"، "Study Medicine in Malaysia 2025-2026". إحنا داخلين على دفعة 2027 والعنوان ده بيقول لجوجل وللطالب إن المحتوى قديم.','العناوين من غير سنة، أو "2027" في الصفحات اللي بتتحدث فعلًا.'],
+['high','19 صفحة تخصص كلام قالب','Law وMarketing وAccounting وNutrition وTelecom وPower وكل صفحات الـ Foundation فيها نفس الجمل: "University rankings and accreditations are available upon request". جوجل بيعتبرها thin content.','كل صفحة تتكتب بمحتواها: الجامعات اللي فيها التخصص فعلًا، الرسوم، القبول للشهادة السعودية والمصرية.'],
+['high','الـ sitemap فيه صفحات مش المفروض تتفهرس','10 ملفات sitemap منهم قوالب الهيدر والفوتر والـ breadcrumb (مثلًا /en/blog/tp-header/header-1-home-1/ شغالة وبترجع 200)، وصفحات WooCommerce: shop وcart وcheckout ونسخ cart-3 وcheckout-3 وshop-3، ونسخة تانية من الرئيسية /ar/ahlan02/. وrobots.txt بيشاور على sitemap العربي بس.','noindex للقوالب وصفحات المتجر، حذف النسخ المكررة، وإضافة sitemap الإنجليزي في robots.txt.'],
+['high','لينكات مكسورة','/en/universities/heriot-watt-university/ و/ar/الجامعات/جامعة-هيريوت-وات-…/ بيرجعوا 404، ومتلينكين من صفحة International Foundation. وفيه لينك على /en/UKM برضه 404.','نعمل صفحة Heriot-Watt (جامعة شريكة) أو نحول اللينك 301.'],
+['high','مفيش hreflang بين العربي والإنجليزي','وكمان الـ schema بتاع Organization في الصفحة الإنجليزي اسمه "بايونير" ولينكه /ar/.','hreflang ar وen وx-default على كل صفحة، وschema لكل لغة.'],
+['med','"Universty" مكتوبة غلط 145 مرة في 27 صفحة','في سطور "University Link: Monash Universty". وفي الـ URLs والمنيو: foundation-in-medicene، aviation-managemet، radiology-medical-imagin.','بحث واستبدال في قاعدة البيانات، وURLs جديدة بـ 301 من القديمة.'],
+['med','الـ URL مش بيطابق المحتوى','/business-studies/graphic-design-and-multimedia/ بتعرض Business Administration، و/media-arts-programs/media-and-arts/ بتعرض Fashion Design. وكل البكالوريوس تحت /graduate-program/، وInterior Design وAviation Management تحت الهندسة، وعلم النفس تحت الدراسات الطبية.','هيكل جديد: /programs/<المجال>/<التخصص>/ مع 301.'],
+['med','304 صفحة في الـ sitemap وحوالي 150 بس متلينكة','صفحات زي utm-tuition-fees-2 وtuition-fees-inti-2 وsoftware-engineering-2 وصفحتين لـ Sunway. ومن الناحية التانية صفحات UM وSEGi وNilai الإنجليزي موجودة ومش في المنيو.','مراجعة كل صفحة: تتدمج أو تتحذف أو تدخل المنيو.']
+];
+const V=[
+['med','27 جامعة على الموقع من 61 جامعة شريكة','ناقص صفحات لجامعات شريكة بيسأل عنها طلابنا زي Heriot-Watt وXiamen وUOW وReading وSwinburne وIIUM وUiTM وUTAR وMEDIU وRUMC.','نبدأ بالجامعات اللي عليها طلب من السعودية ومصر، صفحة بنفس القالب الجديد لكل واحدة.'],
+['med','المنيو العربي والإنجليزي مختلفين','العربي فيه SEGi وNilai والإنجليزي لأ، والإنجليزي فيه IUKL باسم قديم، وUM مش في الاتنين رغم إنها رقم 1 في ماليزيا وليها صفحة.','منيو واحد متطابق في اللغتين.'],
+['med','مفيش صفحة لكورسات اللغة','صفحة Language Courses عامة، و"14 language centres" عندنا فيهم حوالي 15 معهد (Wall Street وELS وBritannia وغيرهم) مش مذكورين.','صفحة لمعاهد اللغة بالأسعار والمدد، لأنها مدخل سهل لطلاب كتير.']
+];
+const sev={crit:'حرج',high:'عالي',med:'متوسط'};
+const esc0=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const esc=s=>esc0(s).replace(/&quot;(.*?)&quot;/g,(m,t)=>/[\u0600-\u06FF]/.test(t)?'«'+t+'»':'<bdi>“'+t+'”</bdi>').replace(/(\d[\d,.]*–\d[\d,.]*)/g,'<span dir="ltr">$1</span>');
+document.getElementById('acadT').innerHTML=A.map(r=>`<tr><td class="pg" data-l="الصفحة"><b>${esc(r[0])}</b><code>${esc(r[1])}</code></td><td class="w" data-l="المكتوب على الموقع">${esc(r[2])}</td><td class="f" data-l="الصح">${esc(r[3])}</td><td data-l="الخطورة"><span class="sev ${r[4]}">${sev[r[4]]}</span></td></tr>`).join('');
+document.getElementById('rankT').innerHTML=R.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td class="num"><b>${esc(r[2])}</b></td></tr>`).join('');
+const list=(id,arr)=>{document.getElementById(id).innerHTML=arr.map(x=>`<div class="it"><div><span class="sev ${x[0]}">${sev[x[0]]}</span></div><div><h3>${esc(x[1])}</h3><p>${esc(x[2])}</p><p class="fix">${esc(x[3])}</p></div></div>`).join('')};
+list('claimsL',C);list('leadsL',L);list('mobileL',M);list('speedL',S);list('seoL',E);list('covL',V);
+const groups=[['معلومات الجامعات',A.map(r=>r[4])],['أرقام الشركة',C.map(x=>x[0])],['التواصل والعملاء',L.map(x=>x[0])],['الموبايل والتجربة',M.map(x=>x[0])],['السرعة',S.map(x=>x[0])],['SEO وتقني',E.map(x=>x[0])],['المحتوى الناقص',V.map(x=>x[0])]];
+const ord={crit:0,high:1,med:2};
+let tot=0;
+document.getElementById('rows').innerHTML=groups.map(([g,s])=>{tot+=s.length;const c=[...s].sort((a,b)=>ord[a]-ord[b]).map(k=>`<span class="c ${k}" title="${sev[k]}"></span>`).join('');return `<div class="row"><span>${g}</span><div class="cells">${c}</div><span class="n">${s.length}</span></div>`}).join('');
+const ar=n=>n.toLocaleString('ar-EG');
+document.getElementById("tot").textContent=tot;
+document.getElementById('acad').textContent=A.length;
+const sp=[['الرئيسية العربي (إجمالي)',11.8,'MB'],['صور السلايدر (7 صور)',4.9,'MB'],['صور PNG',1.9,'MB'],['خطوط',1.35,'MB'],['JavaScript (97 ملف)',1.16,'MB']];
+document.getElementById('speedBars').innerHTML=sp.map(([l,v,u],i)=>`<div style="display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 70px;gap:12px;align-items:center;padding:6px 0"><span style="font-size:14.5px">${l}</span><div style="height:16px;background:var(--soft);border-radius:3px"><div style="height:100%;width:${(v/11.8*100).toFixed(1)}%;background:${i?'var(--navy)':'var(--crit)'};border-radius:3px"></div></div><span class="num ltr" style="font-size:14.5px">${v} ${u}</span></div>`).join('')+'<p class="note">المقارنة: صفحة رئيسية سريعة لموقع خدمات بتكون تحت 2 ميجا.</p>';
+}
+</script>
+</body>
+</html>
